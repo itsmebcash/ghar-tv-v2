@@ -43,6 +43,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         continue-on-error: true
         with:
+          retention-days: 3   # the APK is kept in the release; short-lived copies keep storage free
           name: GharTV-apk
           path: app/build/outputs/apk/debug/app-debug.apk
 
