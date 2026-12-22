@@ -88,7 +88,7 @@ public class ReceiveActivity extends Activity {
     /** "Ghar TV · MiTV-4A" - what the phone lists. */
     private static String tvName() {
         String model = Build.MODEL == null ? "" : Build.MODEL.trim();
-        return model.isEmpty() ? "Ghar TV" : "Ghar TV · " + model;
+        return model.isEmpty() ? "Home TV" : "Home TV · " + model;
     }
 
     /** Lets phones on the Wi-Fi find this TV without typing an address (DNS-SD / Bonjour). */

@@ -169,10 +169,21 @@ final class Playlist {
         return out;
     }
 
+    /** The viewer's own country is checked (and shown) first: Nepal in Nepal, e.g. "us" in the USA. */
+    private static final String HOME = homeCountry();
+
+    private static String homeCountry() {
+        String tz = java.util.TimeZone.getDefault().getID();
+        if (tz.contains("Kathmandu") || tz.contains("Katmandu")) return "np";
+        String cc = java.util.Locale.getDefault().getCountry().toLowerCase(java.util.Locale.ROOT);
+        return cc.length() == 2 ? cc : "np";
+    }
+
     private static int rank(Channel c) {
-        if ("np".equals(c.country)) return 0;
-        if ("in".equals(c.country)) return 1;
-        return 2;
+        if (HOME.equals(c.country)) return 0;
+        if ("np".equals(c.country)) return 1;
+        if ("in".equals(c.country)) return 2;
+        return 3;
     }
 
     private static void addCategories(Channel c, String value) {

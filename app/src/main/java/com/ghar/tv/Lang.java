@@ -7,8 +7,8 @@ import android.os.Build;
 import java.util.Locale;
 
 /**
- * Ghar TV speaks Nepali by default (made for the family, grandparents included), whatever
- * language the TV itself is set to. Settings › भाषा / Language switches to English and back.
+ * Ghar TV ("Home TV" in English) speaks Nepali in Nepal (made for the family, grandparents included),
+ * whatever language the TV itself is set to, and English elsewhere. Settings › भाषा / Language switches to English and back.
  */
 final class Lang {
 
@@ -20,8 +20,17 @@ final class Lang {
     }
 
     static String current(Context c) {
-        return c.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, NEPALI);
+        return c.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY, deviceDefault());
     }
+
+    /** Before anyone chooses: Nepali in Nepal (or on a Nepali-language device), English everywhere else. */
+    static String deviceDefault() {
+        Locale l = Locale.getDefault();
+        String tz = java.util.TimeZone.getDefault().getID();
+        boolean nepal = "ne".equals(l.getLanguage()) || "NP".equalsIgnoreCase(l.getCountry()) || tz.contains("Kathmandu") || tz.contains("Katmandu");
+        return nepal ? "ne" : "en";
+    }
+
 
     static void set(Context c, String lang) {
         c.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY, lang).commit();
