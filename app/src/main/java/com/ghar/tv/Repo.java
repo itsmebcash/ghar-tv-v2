@@ -650,7 +650,7 @@ final class Repo {
             case FAVOURITES:
                 return favourites.contains(c.url);
             case LOCAL:
-                return "np".equals(c.country) || "in".equals(c.country);
+                return Home.local(c);
             default: // (Last Watched / playlists handled in channels())
                 for (String g : c.categories) if (groupOf(g).equals(category)) return true;
                 return c.categories.isEmpty() && OTHER.equals(category);

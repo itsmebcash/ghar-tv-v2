@@ -61,6 +61,14 @@ final class Popular {
         }
         if (!out.isEmpty()) {
             java.util.Collections.sort(out, (a, b) -> Integer.compare(a.rank, b.rank));
+            if (!Home.NEPAL) {   // outside Nepal: the viewer's own country first, then the rest of the list
+                List<Channel> mine = new ArrayList<>();
+                synchronized (working) { for (Channel c : working) if (Home.COUNTRY.equals(c.country)) mine.add(c); }
+                Set<String> seen = new HashSet<>();
+                for (Channel c : mine) seen.add(c.url);
+                for (Channel c : out) if (seen.add(c.url)) mine.add(c);
+                return mine;
+            }
             return out;
         }
         return byName(working); // first scan still running: show whatever matches the names
@@ -145,7 +153,7 @@ final class Popular {
     }
 
     private static boolean local(Channel c) {
-        return "np".equals(c.country) || "in".equals(c.country);
+        return Home.local(c);
     }
 
     /** "Zee News HD (1080p) [Geo-blocked]" -> "zee news hd 1080p geo blocked". */
